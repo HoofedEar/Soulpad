@@ -1,0 +1,206 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Soulpad.ViewModels"
+             xmlns:ae="using:AvaloniaEdit"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="500"
+             x:Class="Soulpad.Views.EditorView"
+             x:DataType="vm:EditorViewModel">
+
+    <UserControl.Styles>
+        <!-- Overlay-style scrollbar for AvaloniaEdit: thin, only visible on hover -->
+        <Style Selector="ae|TextEditor ScrollViewer">
+            <Setter Property="AllowAutoHide" Value="True"/>
+        </Style>
+        <Style Selector="ae|TextEditor ScrollBar">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="ae|TextEditor:pointerover ScrollBar">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="ae|TextEditor ScrollBar /template/ Thumb">
+            <Setter Property="Background" Value="{DynamicResource DandelionTextMutedBrush}"/>
+            <Setter Property="MinWidth" Value="6"/>
+            <Setter Property="MinHeight" Value="30"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <!-- No entry selected placeholder -->
+        <StackPanel IsVisible="{Binding !HasEntry}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="8">
+            <TextBlock Text="Ready to write?"
+                       FontSize="18"
+                       Foreground="{DynamicResource DandelionTextPlaceholderBrush}"
+                       HorizontalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Select an entry from the sidebar or "
+                           FontSize="13"
+                           Foreground="{DynamicResource DandelionTextPlaceholderBrush}"/>
+                <TextBlock Text="create a new one"
+                           FontSize="13"
+                           Foreground="{DynamicResource DandelionPrimaryBrush}"
+                           Cursor="Hand"
+                           TextDecorations="Underline"
+                           PointerPressed="OnCreateNewEntryClicked"/>
+                <TextBlock Text="."
+                           FontSize="13"
+                           Foreground="{DynamicResource DandelionTextPlaceholderBrush}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Editor content — centered with max width like Obsidian's readable line length -->
+        <DockPanel IsVisible="{Binding HasEntry}"
+                   MaxWidth="{Binding EditorMaxWidth}"
+                   HorizontalAlignment="Stretch"
+                   Margin="20">
+            <!-- Header area -->
+            <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,4"
+                        IsVisible="{Binding !IsZenMode}">
+                <!-- Title -->
+                <TextBox Text="{Binding Title}"
+                         Watermark="{Binding TitleWatermark}"
+                         MaxLength="50"
+                         FontSize="18"
+                         FontWeight="SemiBold"
+                         Classes="borderless"
+                         Padding="4,4"/>
+
+                <!-- Date + Tags row -->
+                <DockPanel Margin="4,0,0,0">
+                    <TextBlock Text="{Binding DateDisplay}"
+                               FontSize="11"
+                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4"
+                                VerticalAlignment="Center">
+                        <TextBox x:Name="TagInput"
+                                 Text="{Binding NewTag}"
+                                 Watermark="Add tag..."
+                                 Width="90"
+                                 FontSize="11"
+                                 Classes="input"
+                                 Padding="6,3"
+                                 MinHeight="0"
+                                 VerticalAlignment="Center"/>
+                        <Button Command="{Binding AddTagCommand}"
+                                Classes="primary"
+                                Padding="4,2"
+                                MinHeight="0"
+                                MinWidth="0"
+                                VerticalAlignment="Center"
+                                ToolTip.Tip="Add tag">
+                            <avalonia:MaterialIcon Kind="Add" IconSize="10"
+                                                  Foreground="{DynamicResource DandelionOnPrimaryBrush}"/>
+                        </Button>
+                    </StackPanel>
+
+                    <ItemsControl ItemsSource="{Binding Tags}"
+                                  VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"
+                                           VerticalAlignment="Center"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border Background="{DynamicResource DandelionCardBgBrush}"
+                                        CornerRadius="8"
+                                        Padding="8,2"
+                                        Margin="0,0,4,0"
+                                        VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="{Binding}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource DandelionTextSecondaryBrush}"
+                                                   VerticalAlignment="Center"/>
+                                        <Button Content="x"
+                                                Command="{Binding $parent[ItemsControl].((vm:EditorViewModel)DataContext).RemoveTagCommand}"
+                                                CommandParameter="{Binding}"
+                                                FontSize="9"
+                                                Padding="3,0"
+                                                MinWidth="0"
+                                                MinHeight="0"
+                                                Background="Transparent"
+                                                Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </DockPanel>
+
+                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1"/>
+            </StackPanel>
+
+            <!-- Footer with save info -->
+            <DockPanel DockPanel.Dock="Bottom" Margin="4,6,4,0"
+                       IsVisible="{Binding !IsZenMode}">
+                <TextBlock Text="{Binding SaveStatus}"
+                           FontSize="11"
+                           VerticalAlignment="Center">
+                    <TextBlock.Styles>
+                        <Style Selector="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource DandelionSuccessBrush}"/>
+                        </Style>
+                        <Style Selector="TextBlock.dirty">
+                            <Setter Property="Foreground" Value="{DynamicResource DandelionAccentBrush}"/>
+                        </Style>
+                    </TextBlock.Styles>
+                    <Classes.dirty>
+                        <Binding Path="IsDirty"/>
+                    </Classes.dirty>
+                </TextBlock>
+                <TextBlock Text="{Binding LastSavedDisplay}"
+                           FontSize="11"
+                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           DockPanel.Dock="Right"/>
+                <TextBlock Text="{Binding StatsDisplay}"
+                           FontSize="11"
+                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           DockPanel.Dock="Right"
+                           Margin="0,0,12,0"/>
+            </DockPanel>
+
+            <!-- Zen mode save indicator -->
+            <Border DockPanel.Dock="Bottom"
+                    IsVisible="{Binding ShowZenSaveIndicator}"
+                    Padding="4,4,4,2"
+                    HorizontalAlignment="Left">
+                <TextBlock Text="Saved"
+                           FontSize="11"
+                           Foreground="{DynamicResource DandelionSuccessBrush}"/>
+            </Border>
+
+            <!-- Body editor -->
+            <ae:TextEditor x:Name="MarkdownEditor"
+                           FontSize="15"
+                           FontFamily="Cascadia Mono, Menlo, DejaVu Sans Mono, Consolas, Courier New"
+                           Background="{DynamicResource DandelionBgBrush}"
+                           Foreground="{DynamicResource DandelionTextBrush}"
+                           ShowLineNumbers="False"
+                           WordWrap="True"
+                           Padding="8"
+                           HorizontalScrollBarVisibility="Disabled"
+                           VerticalScrollBarVisibility="Auto"/>
+        </DockPanel>
+    </Panel>
+</UserControl>

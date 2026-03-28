@@ -1,0 +1,173 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <!-- ==================== LIGHT THEME ==================== -->
+        <ResourceDictionary x:Key="Light">
+            <!-- Fluent theme overrides for selection/accent -->
+            <SolidColorBrush x:Key="TreeViewItemBackgroundSelected">#E8D8B0</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver">#E0D0A8</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed">#D8C898</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver">#EDE5D8</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundPressed">#E0D5C8</SolidColorBrush>
+
+            <!-- Fluent CheckBox overrides -->
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked">#E8DDD0</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver">#D4A830</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed">#D4A830</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked">#F0C040</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver">#F5D470</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed">#D4A830</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked">#F0C040</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver">#F5D470</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed">#D4A830</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked">#3D3225</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver">#3D3225</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed">#3D3225</SolidColorBrush>
+
+            <!-- Primary palette -->
+            <Color x:Key="DandelionPrimary">#F0C040</Color>
+            <Color x:Key="DandelionPrimaryLight">#F5D470</Color>
+            <Color x:Key="DandelionPrimaryDark">#D4A830</Color>
+            <Color x:Key="DandelionAccent">#E88C30</Color>
+
+            <!-- Backgrounds -->
+            <Color x:Key="DandelionBg">#FFF8E7</Color>
+            <Color x:Key="DandelionSurface">#FFFDF5</Color>
+            <Color x:Key="DandelionSidebarBg">#F5EDE0</Color>
+            <Color x:Key="DandelionToolbarBg">#F5EDE0</Color>
+            <Color x:Key="DandelionOverlayBg">#B8A888</Color>
+            <Color x:Key="DandelionCardBg">#F5E6C8</Color>
+
+            <!-- Text -->
+            <Color x:Key="DandelionText">#3D3225</Color>
+            <Color x:Key="DandelionTextSecondary">#5D4E3C</Color>
+            <Color x:Key="DandelionTextMuted">#A09080</Color>
+            <Color x:Key="DandelionTextPlaceholder">#C0B0A0</Color>
+
+            <!-- Controls -->
+            <Color x:Key="DandelionInputBg">#FFFDF5</Color>
+            <Color x:Key="DandelionInputBorder">#E8DDD0</Color>
+            <Color x:Key="DandelionBorder">#E8DDD0</Color>
+            <Color x:Key="DandelionDivider">#E0D5C8</Color>
+            <Color x:Key="DandelionButtonSecondaryBg">#EDE5D8</Color>
+
+            <!-- Text on primary-colored backgrounds (always dark for contrast on yellow) -->
+            <Color x:Key="DandelionOnPrimary">#3D3225</Color>
+
+            <!-- Status -->
+            <Color x:Key="DandelionSuccess">#6B9B5A</Color>
+            <Color x:Key="DandelionError">#D94040</Color>
+            <Color x:Key="DandelionDeleteText">#A05040</Color>
+
+            <!-- Brushes -->
+            <SolidColorBrush x:Key="DandelionOnPrimaryBrush" Color="{DynamicResource DandelionOnPrimary}"/>
+            <SolidColorBrush x:Key="DandelionPrimaryBrush" Color="{DynamicResource DandelionPrimary}"/>
+            <SolidColorBrush x:Key="DandelionPrimaryLightBrush" Color="{DynamicResource DandelionPrimaryLight}"/>
+            <SolidColorBrush x:Key="DandelionPrimaryDarkBrush" Color="{DynamicResource DandelionPrimaryDark}"/>
+            <SolidColorBrush x:Key="DandelionAccentBrush" Color="{DynamicResource DandelionAccent}"/>
+            <SolidColorBrush x:Key="DandelionBgBrush" Color="{DynamicResource DandelionBg}"/>
+            <SolidColorBrush x:Key="DandelionSurfaceBrush" Color="{DynamicResource DandelionSurface}"/>
+            <SolidColorBrush x:Key="DandelionSidebarBgBrush" Color="{DynamicResource DandelionSidebarBg}"/>
+            <SolidColorBrush x:Key="DandelionToolbarBgBrush" Color="{DynamicResource DandelionToolbarBg}"/>
+            <SolidColorBrush x:Key="DandelionOverlayBgBrush" Color="{DynamicResource DandelionOverlayBg}"/>
+            <SolidColorBrush x:Key="DandelionCardBgBrush" Color="{DynamicResource DandelionCardBg}"/>
+            <SolidColorBrush x:Key="DandelionTextBrush" Color="{DynamicResource DandelionText}"/>
+            <SolidColorBrush x:Key="DandelionTextSecondaryBrush" Color="{DynamicResource DandelionTextSecondary}"/>
+            <SolidColorBrush x:Key="DandelionTextMutedBrush" Color="{DynamicResource DandelionTextMuted}"/>
+            <SolidColorBrush x:Key="DandelionTextPlaceholderBrush" Color="{DynamicResource DandelionTextPlaceholder}"/>
+            <SolidColorBrush x:Key="DandelionInputBgBrush" Color="{DynamicResource DandelionInputBg}"/>
+            <SolidColorBrush x:Key="DandelionInputBorderBrush" Color="{DynamicResource DandelionInputBorder}"/>
+            <SolidColorBrush x:Key="DandelionBorderBrush" Color="{DynamicResource DandelionBorder}"/>
+            <SolidColorBrush x:Key="DandelionDividerBrush" Color="{DynamicResource DandelionDivider}"/>
+            <SolidColorBrush x:Key="DandelionButtonSecondaryBgBrush" Color="{DynamicResource DandelionButtonSecondaryBg}"/>
+            <SolidColorBrush x:Key="DandelionSuccessBrush" Color="{DynamicResource DandelionSuccess}"/>
+            <SolidColorBrush x:Key="DandelionErrorBrush" Color="{DynamicResource DandelionError}"/>
+            <SolidColorBrush x:Key="DandelionDeleteTextBrush" Color="{DynamicResource DandelionDeleteText}"/>
+        </ResourceDictionary>
+
+        <!-- ==================== DARK THEME ==================== -->
+        <ResourceDictionary x:Key="Dark">
+            <!-- Fluent theme overrides for selection/accent -->
+            <SolidColorBrush x:Key="TreeViewItemBackgroundSelected">#4A4030</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver">#524838</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed">#5A5040</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver">#3A3428</SolidColorBrush>
+            <SolidColorBrush x:Key="TreeViewItemBackgroundPressed">#4A4030</SolidColorBrush>
+
+            <!-- Fluent CheckBox overrides -->
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked">#4A4238</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver">#B89020</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed">#B89020</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked">#D4A830</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver">#E0BC50</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed">#B89020</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked">#D4A830</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver">#E0BC50</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed">#B89020</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked">#1E1B16</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver">#1E1B16</SolidColorBrush>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed">#1E1B16</SolidColorBrush>
+
+            <!-- Primary palette -->
+            <Color x:Key="DandelionPrimary">#D4A830</Color>
+            <Color x:Key="DandelionPrimaryLight">#E0BC50</Color>
+            <Color x:Key="DandelionPrimaryDark">#B89020</Color>
+            <Color x:Key="DandelionAccent">#D07828</Color>
+
+            <!-- Backgrounds -->
+            <Color x:Key="DandelionBg">#1E1B16</Color>
+            <Color x:Key="DandelionSurface">#2A2520</Color>
+            <Color x:Key="DandelionSidebarBg">#242018</Color>
+            <Color x:Key="DandelionToolbarBg">#242018</Color>
+            <Color x:Key="DandelionOverlayBg">#181510</Color>
+            <Color x:Key="DandelionCardBg">#352E24</Color>
+
+            <!-- Text -->
+            <Color x:Key="DandelionText">#F0E6D0</Color>
+            <Color x:Key="DandelionTextSecondary">#C8BAA0</Color>
+            <Color x:Key="DandelionTextMuted">#8A7D6A</Color>
+            <Color x:Key="DandelionTextPlaceholder">#6A5E50</Color>
+
+            <!-- Controls -->
+            <Color x:Key="DandelionInputBg">#2E2922</Color>
+            <Color x:Key="DandelionInputBorder">#4A4238</Color>
+            <Color x:Key="DandelionBorder">#3A342C</Color>
+            <Color x:Key="DandelionDivider">#3A342C</Color>
+            <Color x:Key="DandelionButtonSecondaryBg">#3A342C</Color>
+
+            <!-- Text on primary-colored backgrounds (always dark for contrast on yellow) -->
+            <Color x:Key="DandelionOnPrimary">#1E1B16</Color>
+
+            <!-- Status -->
+            <Color x:Key="DandelionSuccess">#7DAF6A</Color>
+            <Color x:Key="DandelionError">#E05050</Color>
+            <Color x:Key="DandelionDeleteText">#D06050</Color>
+
+            <!-- Brushes -->
+            <SolidColorBrush x:Key="DandelionOnPrimaryBrush" Color="{DynamicResource DandelionOnPrimary}"/>
+            <SolidColorBrush x:Key="DandelionPrimaryBrush" Color="{DynamicResource DandelionPrimary}"/>
+            <SolidColorBrush x:Key="DandelionPrimaryLightBrush" Color="{DynamicResource DandelionPrimaryLight}"/>
+            <SolidColorBrush x:Key="DandelionPrimaryDarkBrush" Color="{DynamicResource DandelionPrimaryDark}"/>
+            <SolidColorBrush x:Key="DandelionAccentBrush" Color="{DynamicResource DandelionAccent}"/>
+            <SolidColorBrush x:Key="DandelionBgBrush" Color="{DynamicResource DandelionBg}"/>
+            <SolidColorBrush x:Key="DandelionSurfaceBrush" Color="{DynamicResource DandelionSurface}"/>
+            <SolidColorBrush x:Key="DandelionSidebarBgBrush" Color="{DynamicResource DandelionSidebarBg}"/>
+            <SolidColorBrush x:Key="DandelionToolbarBgBrush" Color="{DynamicResource DandelionToolbarBg}"/>
+            <SolidColorBrush x:Key="DandelionOverlayBgBrush" Color="{DynamicResource DandelionOverlayBg}"/>
+            <SolidColorBrush x:Key="DandelionCardBgBrush" Color="{DynamicResource DandelionCardBg}"/>
+            <SolidColorBrush x:Key="DandelionTextBrush" Color="{DynamicResource DandelionText}"/>
+            <SolidColorBrush x:Key="DandelionTextSecondaryBrush" Color="{DynamicResource DandelionTextSecondary}"/>
+            <SolidColorBrush x:Key="DandelionTextMutedBrush" Color="{DynamicResource DandelionTextMuted}"/>
+            <SolidColorBrush x:Key="DandelionTextPlaceholderBrush" Color="{DynamicResource DandelionTextPlaceholder}"/>
+            <SolidColorBrush x:Key="DandelionInputBgBrush" Color="{DynamicResource DandelionInputBg}"/>
+            <SolidColorBrush x:Key="DandelionInputBorderBrush" Color="{DynamicResource DandelionInputBorder}"/>
+            <SolidColorBrush x:Key="DandelionBorderBrush" Color="{DynamicResource DandelionBorder}"/>
+            <SolidColorBrush x:Key="DandelionDividerBrush" Color="{DynamicResource DandelionDivider}"/>
+            <SolidColorBrush x:Key="DandelionButtonSecondaryBgBrush" Color="{DynamicResource DandelionButtonSecondaryBg}"/>
+            <SolidColorBrush x:Key="DandelionSuccessBrush" Color="{DynamicResource DandelionSuccess}"/>
+            <SolidColorBrush x:Key="DandelionErrorBrush" Color="{DynamicResource DandelionError}"/>
+            <SolidColorBrush x:Key="DandelionDeleteTextBrush" Color="{DynamicResource DandelionDeleteText}"/>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

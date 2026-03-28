@@ -1,0 +1,572 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Soulpad.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
+             x:Class="Soulpad.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             IsVisible="{Binding IsVisible}">
+
+    <UserControl.Styles>
+        <Style Selector="Expander /template/ ToggleButton#PART_toggle">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Expander /template/ ToggleButton#PART_toggle:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DandelionCardBgBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Backdrop -->
+    <Border Background="#80000000" IsHitTestVisible="True">
+        <Border Background="{DynamicResource DandelionSurfaceBrush}"
+                CornerRadius="12"
+                Width="660"
+                Height="500"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                BoxShadow="0 8 32 0 #50000000"
+                ClipToBounds="True">
+            <DockPanel>
+                <!-- Header -->
+                <Border DockPanel.Dock="Top"
+                        Background="{DynamicResource DandelionToolbarBgBrush}"
+                        Padding="20,14"
+                        BorderBrush="{DynamicResource DandelionBorderBrush}"
+                        BorderThickness="0,0,0,1">
+                    <DockPanel>
+                        <TextBlock Text="Settings"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource DandelionTextBrush}"
+                                   VerticalAlignment="Center" />
+                        <Button Command="{Binding CloseCommand}"
+                                DockPanel.Dock="Right"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
+                                Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                Padding="8,4"
+                                CornerRadius="4">
+                            <avalonia:MaterialIcon Kind="Close" FontSize="16" />
+                        </Button>
+                    </DockPanel>
+                </Border>
+
+                <!-- Content area: sidebar + panel -->
+                <Grid ColumnDefinitions="140,1,*">
+                    <!-- Sidebar tabs -->
+                    <Border Grid.Column="0"
+                            Background="{DynamicResource DandelionSidebarBgBrush}"
+                            Padding="8,12">
+                        <ListBox ItemsSource="{Binding Tabs}"
+                                 SelectedItem="{Binding SelectedTab}"
+                                 Background="Transparent"
+                                 BorderThickness="0">
+                            <ListBox.Styles>
+                                <Style Selector="ListBoxItem">
+                                    <Setter Property="Padding" Value="12,8" />
+                                    <Setter Property="CornerRadius" Value="6" />
+                                    <Setter Property="FontSize" Value="13" />
+                                    <Setter Property="Foreground" Value="{DynamicResource DandelionTextBrush}" />
+                                    <Setter Property="Margin" Value="0,0,0,4" />
+                                </Style>
+                                <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="{DynamicResource DandelionCardBgBrush}" />
+                                </Style>
+                            </ListBox.Styles>
+                        </ListBox>
+                    </Border>
+
+                    <!-- Divider -->
+                    <Border Grid.Column="1" Background="{DynamicResource DandelionDividerBrush}" />
+
+                    <!-- Settings panels -->
+                    <Panel Grid.Column="2">
+                        <!-- Editor tab -->
+                        <ScrollViewer IsVisible="{Binding IsEditorTab}">
+                            <StackPanel Spacing="16" Margin="20,12">
+                                <!-- Theme -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Theme"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Choose how Soulpad looks."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               Margin="0,0,0,2" />
+                                    <ComboBox ItemsSource="{Binding ThemeOptions}"
+                                              SelectedItem="{Binding SelectedTheme}"
+                                              MinWidth="200"
+                                              CornerRadius="6"
+                                              Padding="10,6" />
+                                </StackPanel>
+
+                                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1" />
+
+                                <!-- Editor Font -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Editor Font"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Choose the font and size used in the entry editor."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               Margin="0,0,0,2" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <ComboBox ItemsSource="{Binding FontOptions}"
+                                                  SelectedItem="{Binding SelectedFont}"
+                                                  MinWidth="200"
+                                                  CornerRadius="6"
+                                                  Padding="10,6" />
+                                        <ComboBox ItemsSource="{Binding FontSizeOptions}"
+                                                  SelectedItem="{Binding SelectedFontSize}"
+                                                  MinWidth="70"
+                                                  CornerRadius="6"
+                                                  Padding="10,6" />
+                                    </StackPanel>
+
+                                    <!-- Font preview -->
+                                    <Border Background="{DynamicResource DandelionBgBrush}"
+                                            CornerRadius="6"
+                                            Padding="12,10"
+                                            Margin="0,6,0,0"
+                                            BorderBrush="{DynamicResource DandelionBorderBrush}"
+                                            BorderThickness="1">
+                                        <TextBlock Text="Despite everything, it's still you."
+                                                   FontFamily="{Binding PreviewFontFamily}"
+                                                   FontSize="{Binding SelectedFontSize}"
+                                                   Foreground="{DynamicResource DandelionTextBrush}"
+                                                   TextWrapping="Wrap" />
+                                    </Border>
+                                </StackPanel>
+
+                                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1" />
+
+                                <!-- Readable Line Length -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Readable Line Length"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Limit the editor width for comfortable reading. When off, the editor fills the available space."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,2" />
+                                    <CheckBox IsChecked="{Binding ReadableLineLength}"
+                                              Content="Enable readable line length"
+                                              FontSize="13"
+                                              Foreground="{DynamicResource DandelionTextBrush}" />
+                                </StackPanel>
+
+                                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1" />
+
+                                <!-- Auto-Save Delay -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Auto-Save"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Automatically save entries after a period of inactivity in the editor."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               Margin="0,0,0,2" />
+                                    <ComboBox ItemsSource="{Binding AutoSaveOptions}"
+                                              SelectedItem="{Binding SelectedAutoSaveDelay}"
+                                              MinWidth="200"
+                                              CornerRadius="6"
+                                              Padding="10,6" />
+                                </StackPanel>
+
+                                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1" />
+
+                                <!-- Date/Time Format -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Date &amp; Time Format"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Choose how dates and times are displayed throughout the app."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               Margin="0,0,0,2" />
+                                    <ComboBox ItemsSource="{Binding DateTimeFormatOptions}"
+                                              SelectedItem="{Binding SelectedDateTimeFormat}"
+                                              MinWidth="200"
+                                              CornerRadius="6"
+                                              Padding="10,6" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Security tab -->
+                        <ScrollViewer IsVisible="{Binding IsSecurityTab}">
+                            <StackPanel Spacing="16" Margin="20,12">
+                                <!-- Inactivity lock -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Auto-Lock Timeout"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Lock the app after a period of inactivity."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               Margin="0,0,0,2" />
+                                    <ComboBox ItemsSource="{Binding LockTimeoutOptions}"
+                                              SelectedItem="{Binding SelectedLockTimeout}"
+                                              MinWidth="200"
+                                              CornerRadius="6"
+                                              Padding="10,6" />
+                                </StackPanel>
+
+                                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1" />
+
+                                <!-- Privacy overlay -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Privacy Overlay"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Blur the app content when the window loses focus."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,2" />
+                                    <CheckBox IsChecked="{Binding PrivacyOverlayEnabled}"
+                                              Content="Enable privacy overlay"
+                                              FontSize="13"
+                                              Foreground="{DynamicResource DandelionTextBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Storage tab -->
+                        <ScrollViewer IsVisible="{Binding IsStorageTab}">
+                            <StackPanel Spacing="16" Margin="20,12">
+                                <!-- Storage Location -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Storage Location"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Choose where Soulpad stores your encrypted entries and settings. Moving to a cloud-synced folder (Dropbox, OneDrive, etc.) enables multi-device access."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,6" />
+
+                                    <!-- Current path display -->
+                                    <Border Background="{DynamicResource DandelionBgBrush}"
+                                            CornerRadius="6"
+                                            Padding="12,10"
+                                            BorderBrush="{DynamicResource DandelionBorderBrush}"
+                                            BorderThickness="1">
+                                        <DockPanel>
+                                            <avalonia:MaterialIcon Kind="FolderOutline"
+                                                                   FontSize="16"
+                                                                   Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                                   VerticalAlignment="Center"
+                                                                   Margin="0,0,8,0" />
+                                            <TextBlock Text="{Binding CurrentStoragePath}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource DandelionTextBrush}"
+                                                       VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </DockPanel>
+                                    </Border>
+
+                                    <Button Classes="primary"
+                                            Command="{Binding ChangeStorageLocationCommand}"
+                                            Content="Change Location..."
+                                            IsEnabled="{Binding !IsStorageBusy}"
+                                            MinWidth="160"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,4,0,0" />
+                                </StackPanel>
+
+                                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1" />
+
+                                <!-- Info note -->
+                                <Border Background="{DynamicResource DandelionBgBrush}"
+                                        CornerRadius="6"
+                                        Padding="12,10"
+                                        BorderBrush="{DynamicResource DandelionBorderBrush}"
+                                        BorderThickness="1">
+                                    <StackPanel Spacing="6">
+                                        <DockPanel>
+                                            <avalonia:MaterialIcon Kind="InformationOutline"
+                                                                   FontSize="16"
+                                                                   Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                                   VerticalAlignment="Top"
+                                                                   Margin="0,1,8,0" />
+                                            <TextBlock Text="When you change the storage location, all of your current entries and settings will be moved to the new folder. If the folder already contains Soulpad data, you can choose to use it or replace it."
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                       TextWrapping="Wrap" />
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Keymap tab -->
+                        <ScrollViewer IsVisible="{Binding IsKeymapTab}">
+                            <StackPanel Spacing="16" Margin="20,12">
+                                <!-- Global shortcuts -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Global"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <Border Background="{DynamicResource DandelionBgBrush}"
+                                            CornerRadius="8"
+                                            Padding="14,10"
+                                            BorderBrush="{DynamicResource DandelionBorderBrush}"
+                                            BorderThickness="1">
+                                        <StackPanel Spacing="8">
+                                            <DockPanel>
+                                                <TextBlock Text="Save Entry" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="Ctrl+S" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="New Entry" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="Ctrl+N" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="Open Calendar" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="Ctrl+K" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="Zen Mode" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="Ctrl+J" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="Lock App" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="Ctrl+L" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1" />
+
+                                <!-- Editor shortcuts -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Editor"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource DandelionTextBrush}" />
+                                    <TextBlock Text="Only while editing an entry."
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               Margin="0,0,0,6" />
+                                    <Border Background="{DynamicResource DandelionBgBrush}"
+                                            CornerRadius="8"
+                                            Padding="14,10"
+                                            BorderBrush="{DynamicResource DandelionBorderBrush}"
+                                            BorderThickness="1">
+                                        <StackPanel Spacing="8">
+                                            <DockPanel>
+                                                <TextBlock Text="Toggle Bold" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="Ctrl+B" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="Toggle Italic" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="Ctrl+I" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+
+                                            <Separator Background="{DynamicResource DandelionBorderBrush}" Height="1"
+                                                       Margin="0,4" />
+
+                                            <DockPanel>
+                                                <TextBlock Text="Heading" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="## text" FontSize="12" FontWeight="Medium"
+                                                           FontFamily="Cascadia Mono, Consolas, monospace"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="Bold" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="**text**" FontSize="12" FontWeight="Medium"
+                                                           FontFamily="Cascadia Mono, Consolas, monospace"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="Italic" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="*text*" FontSize="12" FontWeight="Medium"
+                                                           FontFamily="Cascadia Mono, Consolas, monospace"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                            <DockPanel>
+                                                <TextBlock Text="Bullet List" FontSize="12"
+                                                           Foreground="{DynamicResource DandelionTextBrush}" />
+                                                <TextBlock Text="- item" FontSize="12" FontWeight="Medium"
+                                                           FontFamily="Cascadia Mono, Consolas, monospace"
+                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                           HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                            </DockPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- About tab -->
+                        <ScrollViewer IsVisible="{Binding IsAboutTab}">
+                            <StackPanel Spacing="20"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Width="340"
+                                        Margin="20,6">
+                                <!-- App icon -->
+                                <Image Source="/Assets/appicon-large.png"
+                                       Width="88" Height="88"
+                                       HorizontalAlignment="Center"
+                                       RenderOptions.BitmapInterpolationMode="HighQuality" />
+
+                                <!-- App name and version -->
+                                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                                    <TextBlock Text="Soulpad"
+                                               FontFamily="avares://Soulpad/Assets/OFLGoudyStMTT.ttf#OFL Sorts Mill Goudy TT"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource DandelionTextBrush}"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding AppVersion, StringFormat='Version {0}'}"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+
+                                <!-- Description -->
+                                <TextBlock Text="Created by HoofedEar"
+                                           FontSize="13"
+                                           Foreground="{DynamicResource DandelionTextSecondaryBrush}"
+                                           HorizontalAlignment="Center"
+                                           TextAlignment="Center" />
+
+                                <!-- Details card -->
+                                <Border Background="{DynamicResource DandelionBgBrush}"
+                                        CornerRadius="8"
+                                        Padding="20,14"
+                                        BorderBrush="{DynamicResource DandelionBorderBrush}"
+                                        BorderThickness="1">
+                                    <StackPanel Spacing="8">
+                                        <DockPanel>
+                                            <TextBlock Text="Powered by"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text=".NET 10 + Avalonia UI"
+                                                       FontSize="12"
+                                                       FontWeight="Medium"
+                                                       Foreground="{DynamicResource DandelionTextBrush}"
+                                                       HorizontalAlignment="Right"
+                                                       DockPanel.Dock="Right" />
+                                        </DockPanel>
+                                        <DockPanel>
+                                            <TextBlock Text="Encryption"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="AES-256-GCM"
+                                                       FontSize="12"
+                                                       FontWeight="Medium"
+                                                       Foreground="{DynamicResource DandelionTextBrush}"
+                                                       HorizontalAlignment="Right"
+                                                       DockPanel.Dock="Right" />
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Third-party licenses -->
+                                <Border Background="{DynamicResource DandelionBgBrush}"
+                                        CornerRadius="8"
+                                        BorderBrush="{DynamicResource DandelionBorderBrush}"
+                                        BorderThickness="1"
+                                        ClipToBounds="True">
+                                    <Expander Header="Third-Party Licenses"
+                                              Padding="0"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              Margin="0"
+                                              HorizontalAlignment="Stretch">
+                                        <StackPanel Spacing="4" Margin="20,10,20,10">
+                                            <TextBlock Text="Avalonia UI — MIT License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="AvaloniaEdit — MIT License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="CommunityToolkit.Mvvm — MIT License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="Material.Icons — MIT License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="Markdown.Avalonia — MIT License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="MS DependencyInjection — MIT License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="OFL Sorts Mill Goudy — SIL Open Font License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                            <TextBlock Text="Svg.Skia.Avalonia — MIT License"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource DandelionTextMutedBrush}" />
+                                        </StackPanel>
+                                    </Expander>
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6" Margin="0,0,0,6">
+                                    <Image Source="/Assets/flag1.png"
+                                           Width="28" Height="28"
+                                           HorizontalAlignment="Center"
+                                           RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                    <TextBlock Text="Use with pride - trans rights"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                               HorizontalAlignment="Center"
+                                               FontStyle="Italic" />
+                                    <Image Source="/Assets/flag2.png"
+                                           Width="28" Height="28"
+                                           HorizontalAlignment="Center"
+                                           RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Panel>
+                </Grid>
+            </DockPanel>
+        </Border>
+    </Border>
+</UserControl>

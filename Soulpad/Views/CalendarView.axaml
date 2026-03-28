@@ -1,0 +1,270 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Soulpad.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="550"
+             x:Class="Soulpad.Views.CalendarView"
+             x:DataType="vm:CalendarViewModel"
+             IsVisible="{Binding IsVisible}">
+
+    <UserControl.Styles>
+        <!-- Override Fluent button hover for entry list items -->
+        <Style Selector="Button.entryItem /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.entryItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.entryItem:pointerover Border.entryCard">
+            <Setter Property="Background" Value="{DynamicResource DandelionButtonSecondaryBgBrush}"/>
+        </Style>
+
+        <!-- Override Fluent button hover for calendar day cells -->
+        <Style Selector="Button.calendarDay /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.calendarDay:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource DandelionCardBgBrush}"/>
+        </Style>
+        <Style Selector="Button.calendarDay:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource DandelionButtonSecondaryBgBrush}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Backdrop -->
+    <Border Background="#80000000" IsHitTestVisible="True">
+        <Border Background="{DynamicResource DandelionSurfaceBrush}"
+                CornerRadius="12"
+                Width="700"
+                Height="580"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                BoxShadow="0 8 32 0 #50000000"
+                ClipToBounds="True">
+            <DockPanel>
+                <!-- Header -->
+                <Border DockPanel.Dock="Top"
+                        Background="{DynamicResource DandelionToolbarBgBrush}"
+                        Padding="12,10"
+                        BorderBrush="{DynamicResource DandelionBorderBrush}"
+                        BorderThickness="0,0,0,1">
+                    <DockPanel>
+                        <!-- Close button -->
+                        <Button Command="{Binding CloseCommand}"
+                                DockPanel.Dock="Right"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
+                                Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                Padding="8,4"
+                                CornerRadius="4">
+                            <avalonia:MaterialIcon Kind="Close" FontSize="14"/>
+                        </Button>
+
+                        <!-- Navigation -->
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="4">
+                            <Button Command="{Binding PreviousYearCommand}"
+                                    Classes="toolbar" Padding="6,4"
+                                    ToolTip.Tip="Previous year">
+                                <avalonia:MaterialIcon Kind="ChevronDoubleLeft" IconSize="14"/>
+                            </Button>
+                            <Button Command="{Binding PreviousMonthCommand}"
+                                    Classes="toolbar" Padding="6,4"
+                                    ToolTip.Tip="Previous month">
+                                <avalonia:MaterialIcon Kind="ChevronLeft" IconSize="14"/>
+                            </Button>
+
+                            <Button Command="{Binding GoToTodayCommand}"
+                                    Background="Transparent"
+                                    Foreground="{DynamicResource DandelionTextBrush}"
+                                    Padding="12,4"
+                                    CornerRadius="6"
+                                    MinWidth="180"
+                                    HorizontalContentAlignment="Center"
+                                    ToolTip.Tip="Go to today">
+                                <TextBlock Text="{Binding MonthYearLabel}"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"/>
+                            </Button>
+
+                            <Button Command="{Binding NextMonthCommand}"
+                                    Classes="toolbar" Padding="6,4"
+                                    ToolTip.Tip="Next month">
+                                <avalonia:MaterialIcon Kind="ChevronRight" IconSize="14"/>
+                            </Button>
+                            <Button Command="{Binding NextYearCommand}"
+                                    Classes="toolbar" Padding="6,4"
+                                    ToolTip.Tip="Next year">
+                                <avalonia:MaterialIcon Kind="ChevronDoubleRight" IconSize="14"/>
+                            </Button>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Calendar content -->
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <!-- Day-of-week headers -->
+                    <UniformGrid Grid.Row="0" Rows="1" Columns="7"
+                                 Margin="12,10,12,4">
+                        <TextBlock Text="Sun" HorizontalAlignment="Center" FontSize="12"
+                                   FontWeight="Medium" Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                        <TextBlock Text="Mon" HorizontalAlignment="Center" FontSize="12"
+                                   FontWeight="Medium" Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                        <TextBlock Text="Tue" HorizontalAlignment="Center" FontSize="12"
+                                   FontWeight="Medium" Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                        <TextBlock Text="Wed" HorizontalAlignment="Center" FontSize="12"
+                                   FontWeight="Medium" Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                        <TextBlock Text="Thu" HorizontalAlignment="Center" FontSize="12"
+                                   FontWeight="Medium" Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                        <TextBlock Text="Fri" HorizontalAlignment="Center" FontSize="12"
+                                   FontWeight="Medium" Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                        <TextBlock Text="Sat" HorizontalAlignment="Center" FontSize="12"
+                                   FontWeight="Medium" Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                    </UniformGrid>
+
+                    <!-- Calendar grid -->
+                    <ItemsControl Grid.Row="1"
+                                  ItemsSource="{Binding DayCells}"
+                                  Margin="12,0,12,8">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="6" Columns="7"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.DataTemplates>
+                            <DataTemplate DataType="vm:CalendarDayCell">
+                                <Button Command="{Binding $parent[ItemsControl].((vm:CalendarViewModel)DataContext).SelectDayCommand}"
+                                        CommandParameter="{Binding}"
+                                        Classes="calendarDay"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Padding="0"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
+                                        HorizontalContentAlignment="Stretch"
+                                        VerticalContentAlignment="Stretch"
+                                        CornerRadius="8"
+                                        IsVisible="{Binding !IsEmpty}"
+                                        Cursor="Hand">
+                                    <Panel Margin="2" MinHeight="40">
+                                        <!-- Selected day background -->
+                                        <Border CornerRadius="8"
+                                                Background="{DynamicResource DandelionCardBgBrush}"
+                                                IsVisible="{Binding IsSelected}"/>
+
+                                        <!-- Today accent ring -->
+                                        <Border CornerRadius="8"
+                                                BorderBrush="{DynamicResource DandelionPrimaryBrush}"
+                                                BorderThickness="2"
+                                                IsVisible="{Binding IsToday}"/>
+
+                                        <!-- Day number -->
+                                        <TextBlock Text="{Binding Day}"
+                                                   FontSize="13"
+                                                   Foreground="{DynamicResource DandelionTextBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Top"
+                                                   Margin="0,4,0,0"/>
+
+                                        <!-- Entry indicator dot -->
+                                        <Ellipse IsVisible="{Binding HasEntries}"
+                                                 Width="6" Height="6"
+                                                 Fill="{DynamicResource DandelionPrimaryBrush}"
+                                                 HorizontalAlignment="Center"
+                                                 VerticalAlignment="Bottom"
+                                                 Margin="0,0,0,4"/>
+                                    </Panel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.DataTemplates>
+                    </ItemsControl>
+
+                    <!-- Entry list panel -->
+                    <Border Grid.Row="2"
+                            BorderBrush="{DynamicResource DandelionBorderBrush}"
+                            BorderThickness="0,1,0,2"
+                            Background="{DynamicResource DandelionBgBrush}"
+                            Height="230">
+                        <DockPanel>
+                            <!-- Header -->
+                            <Border DockPanel.Dock="Top" Padding="16,10"
+                                    IsVisible="{Binding HasSelectedDay}">
+                                <TextBlock Text="{Binding SelectedDayLabel, StringFormat='Entries for {0}'}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource DandelionTextSecondaryBrush}"/>
+                            </Border>
+
+                            <!-- Entry list or empty state -->
+                            <Panel>
+                                <!-- No day selected -->
+                                <TextBlock Text="Click a day to see its entries"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,0,10"
+                                           IsVisible="{Binding !HasSelectedDay}"/>
+
+                                <!-- Entries list -->
+                                <ScrollViewer IsVisible="{Binding HasSelectedDay}">
+                                    <Panel Margin="8,0,8,4">
+                                        <!-- No entries message -->
+                                        <TextBlock Text="No entries for this day"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   IsVisible="{Binding !SelectedDayEntries.Count}"/>
+
+                                        <ItemsControl ItemsSource="{Binding SelectedDayEntries}">
+                                            <ItemsControl.DataTemplates>
+                                                <DataTemplate DataType="vm:CalendarEntryItem">
+                                                    <Button Command="{Binding $parent[ItemsControl].((vm:CalendarViewModel)DataContext).OpenEntryCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            Classes="entryItem"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Padding="0"
+                                                            HorizontalAlignment="Stretch"
+                                                            HorizontalContentAlignment="Stretch"
+                                                            Cursor="Hand"
+                                                            CornerRadius="6">
+                                                        <Border Classes="entryCard"
+                                                                Padding="12,8"
+                                                                CornerRadius="6"
+                                                                Background="{DynamicResource DandelionCardBgBrush}"
+                                                                Margin="0,0,0,8">
+                                                            <DockPanel>
+                                                                <TextBlock Text="{Binding TimeHint}"
+                                                                           DockPanel.Dock="Right"
+                                                                           FontSize="11"
+                                                                           Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                                                           VerticalAlignment="Center"
+                                                                           Margin="12,0,0,0"/>
+                                                                <TextBlock Text="{Binding DisplayTitle}"
+                                                                           FontSize="13"
+                                                                           Foreground="{DynamicResource DandelionTextBrush}"
+                                                                           TextTrimming="CharacterEllipsis"
+                                                                           VerticalAlignment="Center"/>
+                                                            </DockPanel>
+                                                        </Border>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.DataTemplates>
+                                        </ItemsControl>
+                                    </Panel>
+                                </ScrollViewer>
+                            </Panel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </DockPanel>
+        </Border>
+    </Border>
+</UserControl>

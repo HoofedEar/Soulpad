@@ -1,0 +1,280 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Soulpad.ViewModels"
+        xmlns:views="using:Soulpad.Views"
+        xmlns:svg="using:Avalonia.Svg.Skia"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+        x:Class="Soulpad.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Soulpad"
+        Icon="/Assets/appicon.ico"
+        MinWidth="940"
+        MinHeight="640"
+        Width="940"
+        Height="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource DandelionBgBrush}"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="40">
+
+    <Panel x:Name="RootPanel">
+        <!-- Main content (shown when unlocked) -->
+        <DockPanel IsVisible="{Binding !IsLocked}">
+            <!-- Custom title bar + toolbar combined -->
+            <Border DockPanel.Dock="Top"
+                    Background="{DynamicResource DandelionToolbarBgBrush}"
+                    BorderBrush="{DynamicResource DandelionBorderBrush}"
+                    BorderThickness="0,0,0,1"
+                    x:Name="TitleBarBg">
+                <DockPanel Height="40">
+                    <!-- Window drag area + app title -->
+                    <Border IsHitTestVisible="True"
+                            Background="Transparent"
+                            DockPanel.Dock="Left"
+                            Padding="12,0"
+                            x:Name="TitleBarDrag">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock Text="Soulpad"
+                                       FontFamily="avares://Soulpad/Assets/OFLGoudyStMTT.ttf#OFL Sorts Mill Goudy TT"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource DandelionPrimaryDarkBrush}"
+                                       VerticalAlignment="Center"/>
+                            <Border Width="1" Height="16"
+                                    Background="{DynamicResource DandelionBorderBrush}"
+                                    VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Window control buttons -->
+                    <StackPanel DockPanel.Dock="Right"
+                                Orientation="Horizontal"
+                                Spacing="0"
+                                VerticalAlignment="Center"
+                                Margin="0,0,4,0">
+                        <Button Command="{Binding OpenSettingsCommand}"
+                                Classes="toolbar"
+                                Padding="8,6"
+                                ToolTip.Tip="Settings"
+                                IsVisible="{Binding !ShowPrivacyOverlay}">
+                            <avalonia:MaterialIcon Kind="Gear" FontSize="16"/>
+                        </Button>
+                        <Border Width="1" Height="16"
+                                Background="{DynamicResource DandelionBorderBrush}"
+                                VerticalAlignment="Center" Margin="4,0"
+                                IsVisible="{Binding !ShowPrivacyOverlay}"/>
+                        <Button x:Name="MinimizeButton"
+                                Classes="toolbar" Padding="10,6">
+                            <avalonia:MaterialIcon Kind="WindowMinimize" FontSize="14"/>
+                        </Button>
+                        <Button x:Name="MaximizeButton"
+                                Classes="toolbar" Padding="10,6">
+                            <avalonia:MaterialIcon Kind="WindowMaximize" FontSize="14"/>
+                        </Button>
+                        <Button x:Name="CloseButton"
+                                Classes="toolbar" Padding="10,6"
+                                Foreground="{DynamicResource DandelionDeleteTextBrush}">
+                            <avalonia:MaterialIcon Kind="WindowClose" FontSize="14"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Toolbar buttons -->
+                    <StackPanel Orientation="Horizontal" Spacing="8"
+                                VerticalAlignment="Center" Margin="4,0"
+                                IsVisible="{Binding !ShowPrivacyOverlay}">
+                        <Button Command="{Binding ToggleSidebarCommand}"
+                                Classes="toolbar"
+                                Padding="8,5"
+                                FontSize="12"
+                                ToolTip.Tip="Toggle sidebar">
+                            <avalonia:MaterialIcon Kind="PageLayoutSidebarLeft" IconSize="16" />
+                        </Button>
+                        <!-- <Border Width="1" Height="16" -->
+                        <!--         Background="{DynamicResource DandelionBorderBrush}" -->
+                        <!--         VerticalAlignment="Center"/> -->
+                        <Button Command="{Binding OpenCalendarCommand}"
+                                Classes="toolbar"
+                                Padding="8,5"
+                                FontSize="12"
+                                ToolTip.Tip="Calendar view">
+                            <avalonia:MaterialIcon Kind="Calendar" IconSize="16" />
+                        </Button>
+                        <Button Command="{Binding ToggleZenModeCommand}"
+                                Classes="toolbar"
+                                Padding="8,5"
+                                FontSize="12"
+                                ToolTip.Tip="Toggle zen mode"
+                                IsVisible="{Binding Editor.HasEntry}">
+                            <avalonia:MaterialIcon Kind="AirFilter" IconSize="16"/>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Sidebar + Editor split -->
+            <Grid x:Name="ContentGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220" MaxWidth="500"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <views:SidebarView Grid.Column="0"
+                                   DataContext="{Binding Sidebar}"/>
+
+                <GridSplitter Grid.Column="1"
+                              Width="5"
+                              MinWidth="1"
+                              Background="{DynamicResource DandelionDividerBrush}"
+                              ResizeDirection="Columns"/>
+
+                <views:EditorView Grid.Column="2"
+                                  DataContext="{Binding Editor}"/>
+            </Grid>
+        </DockPanel>
+
+        <!-- Settings overlay -->
+        <views:SettingsView DataContext="{Binding Settings}"/>
+
+        <!-- Calendar overlay -->
+        <views:CalendarView DataContext="{Binding Calendar}"/>
+
+        <!-- Dialog overlay -->
+        <views:DialogView DataContext="{Binding Dialog}"/>
+
+        <!-- Privacy blur overlay (shown when window is inactive or reauth required) -->
+        <Border IsVisible="{Binding ShowPrivacyOverlay}"
+                IsHitTestVisible="{Binding RequiresReauth}"
+                Margin="0,40,0,0">
+            <Panel>
+                <!-- Solid overlay background — captures clicks to refocus password input -->
+                <Border x:Name="PrivacyOverlayBg"
+                        Background="{DynamicResource DandelionOverlayBgBrush}"/>
+
+                <!-- Quick switch: no password needed -->
+                <StackPanel IsVisible="{Binding !RequiresReauth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="8">
+                    <avalonia:MaterialIcon Kind="Lock"
+                                   FontSize="28"
+                                   HorizontalAlignment="Center"/>
+                    <TextBlock Text="Content hidden"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource DandelionTextSecondaryBrush}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Click the window to reveal your entries."
+                               FontSize="12"
+                               Foreground="{DynamicResource DandelionTextSecondaryBrush}"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Inactivity reauth: password required -->
+                <StackPanel IsVisible="{Binding RequiresReauth}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="8"
+                            Width="280">
+                    <avalonia:MaterialIcon Kind="Lock"
+                                   FontSize="28"
+                                   HorizontalAlignment="Center"/>
+                    <TextBlock Text="Session expired"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource DandelionTextSecondaryBrush}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Enter your password to continue."
+                               FontSize="12"
+                               Foreground="{DynamicResource DandelionTextSecondaryBrush}"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="PrivacyPasswordInput"
+                             PasswordChar="&#x2022;"
+                             Text="{Binding PrivacyPassword}"
+                             Watermark="Password"
+                             Classes="input"
+                             Padding="12,10"/>
+                    <Panel Height="20">
+                        <TextBlock Text="{Binding PrivacyErrorMessage}"
+                                   Foreground="{DynamicResource DandelionErrorBrush}"
+                                   FontSize="12"
+                                   IsVisible="{Binding PrivacyErrorMessage.Length}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="Verifying..."
+                                   IsVisible="{Binding IsPrivacyBusy}"
+                                   Foreground="{DynamicResource DandelionTextMutedBrush}"
+                                   FontSize="12"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Panel>
+                    <Button Command="{Binding VerifyPrivacyPasswordCommand}"
+                            IsEnabled="{Binding !IsPrivacyBusy}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Classes="primary"
+                            Padding="12,10"
+                            FontSize="13">
+                        <TextBlock Text="Unlock" HorizontalAlignment="Center"/>
+                    </Button>
+                </StackPanel>
+            </Panel>
+        </Border>
+
+        <!-- Password overlay (shown when locked) -->
+        <Border IsVisible="{Binding IsLocked}">
+            <Border.Background>
+                <VisualBrush TileMode="Tile"
+                             SourceRect="0,0,60,93.58"
+                             DestinationRect="0,0,60,93.58">
+                    <VisualBrush.Visual>
+                        <Image Source="{svg:SvgImage /Assets/background.svg}"
+                               Width="60" Height="93.58"/>
+                    </VisualBrush.Visual>
+                </VisualBrush>
+            </Border.Background>
+            <!-- Title bar for locked state -->
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Height="40"
+                        Background="{DynamicResource DandelionToolbarBgBrush}"
+                        x:Name="TitleBarBgLocked">
+                    <DockPanel>
+                        <TextBlock Text="Soulpad"
+                                   FontFamily="avares://Soulpad/Assets/OFLGoudyStMTT.ttf#OFL Sorts Mill Goudy TT"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource DandelionPrimaryDarkBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0"
+                                   DockPanel.Dock="Left"/>
+                        <StackPanel DockPanel.Dock="Right"
+                                    Orientation="Horizontal"
+                                    Spacing="0"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,4,0">
+                            <Button x:Name="MinimizeButtonLocked"
+                                    Classes="toolbar" Padding="10,6">
+                                <avalonia:MaterialIcon Kind="WindowMinimize" IconSize="14" />
+                            </Button>
+                            <Button x:Name="MaximizeButtonLocked"
+                                    Classes="toolbar" Padding="10,6">
+                                <avalonia:MaterialIcon Kind="WindowMaximize" IconSize="14" />
+                            </Button>
+                            <Button x:Name="CloseButtonLocked"
+                                    Classes="toolbar" Padding="10,6"
+                                    Foreground="{DynamicResource DandelionDeleteTextBrush}">
+                                <avalonia:MaterialIcon Kind="WindowClose" IconSize="14" />
+                            </Button>
+                        </StackPanel>
+                        <Panel/>
+                    </DockPanel>
+                </Border>
+                <ContentControl Content="{Binding PasswordDialog}"/>
+            </DockPanel>
+        </Border>
+    </Panel>
+</Window>

@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Soulpad.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="220" d:DesignHeight="500"
+             x:Class="Soulpad.Views.SidebarView"
+             x:DataType="vm:SidebarViewModel">
+    <UserControl.Resources>
+        <converters:MarginMultiplierConverter
+            x:Key="CustomTreeViewItemLeftMarginConverter"
+            Indent="5"
+            Left="True" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="TreeView.Custom TreeViewItem /template/ StackPanel Border#PART_LayoutRoot Grid#PART_Header">
+            <Setter Property="Margin" Value="{TemplateBinding Level, Mode=OneWay, Converter={StaticResource CustomTreeViewItemLeftMarginConverter}}" />
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{DynamicResource DandelionSidebarBgBrush}" Padding="8">
+        <DockPanel>
+            <!-- Header -->
+            <DockPanel DockPanel.Dock="Top" Margin="8,8,8,8">
+                <TextBlock Text="Entries"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DandelionTextBrush}"
+                           VerticalAlignment="Center"/>
+                <Button Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).NewEntryCommand}"
+                        Classes="primary"
+                        Padding="4,2"
+                        MinHeight="0"
+                        MinWidth="0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        ToolTip.Tip="New entry">
+                    <avalonia:MaterialIcon Kind="Add" IconSize="12"
+                                          Foreground="{DynamicResource DandelionOnPrimaryBrush}"/>
+                </Button>
+            </DockPanel>
+
+            <!-- Search box -->
+            <TextBox DockPanel.Dock="Top"
+                     Text="{Binding SearchText, Mode=TwoWay}"
+                     Watermark="Search entries..."
+                     Classes="input"
+                     FontSize="12"
+                     Padding="8,6"
+                     Margin="4,0,4,8"/>
+
+
+            <!-- No results message -->
+            <TextBlock Text="No entries found"
+                       IsVisible="{Binding NoResults}"
+                       DockPanel.Dock="Top"
+                       FontSize="12"
+                       Foreground="{DynamicResource DandelionTextMutedBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,16,0,0"/>
+
+            <!-- Tree View -->
+            <TreeView x:Name="EntryTreeView"
+                      ItemsSource="{Binding YearNodes}"
+                      Background="Transparent"
+                      Classes="Custom">
+                <TreeView.Styles>
+                    <Style Selector="TreeViewItem">
+                        <Setter Property="IsExpanded" Value="{ReflectionBinding IsExpanded, Mode=TwoWay, FallbackValue=True}"/>
+                    </Style>
+                </TreeView.Styles>
+
+                <TreeView.DataTemplates>
+                    <!-- Year nodes -->
+                    <TreeDataTemplate DataType="vm:SidebarYearNode" ItemsSource="{Binding Months}">
+                        <TextBlock Text="{Binding Header}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource DandelionTextSecondaryBrush}"/>
+                    </TreeDataTemplate>
+
+                    <!-- Month nodes -->
+                    <TreeDataTemplate DataType="vm:SidebarMonthNode" ItemsSource="{Binding Entries}">
+                        <TextBlock Text="{Binding Header}"
+                                   FontSize="13"
+                                   FontWeight="Medium"
+                                   Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                    </TreeDataTemplate>
+
+                    <!-- Entry nodes (leaf) -->
+                    <DataTemplate DataType="vm:SidebarEntryNode">
+                        <Border Padding="8,3"
+                                CornerRadius="6"
+                                Cursor="Hand"
+                                Background="Transparent">
+                            <Border.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Delete"
+                                              Command="{Binding #EntryTreeView.((vm:SidebarViewModel)DataContext).RequestDeleteCommand}"
+                                              CommandParameter="{Binding}"/>
+                                </ContextMenu>
+                            </Border.ContextMenu>
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding DisplayTitle}"
+                                           FontSize="13"
+                                           Foreground="{DynamicResource DandelionTextBrush}"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding DateHint}"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource DandelionTextMutedBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </TreeView.DataTemplates>
+            </TreeView>
+        </DockPanel>
+    </Border>
+</UserControl>
