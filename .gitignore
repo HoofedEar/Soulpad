@@ -1,0 +1,12 @@
+.git/*
+.idea/*
+.vs/*
+
+**/bin/
+**/obj/
+publish/
+
+*.user
+*.suo
+Thumbs.db
+.DS_Store
